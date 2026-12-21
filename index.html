@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <script>
+      // 画面の幅が 360px より狭い端末（初代 iPhone SE は 320px）では、375px の幅で組んだ画面を、そのまま縮めて出す。
+      // 狭い幅に合わせて組み直すと、字がはみ出したり折れたりするため（2026-12-18）。
+      // 幅 360px 以上（よくある Android とふつうの iPhone）と横向きでは何もしない（縮めると、ほかの端末まで字が小さくなるため）
+      (() => {
+        const SCALE_BELOW = 360;
+        const MIN_WIDTH = 375;
+        const meta = document.querySelector('meta[name="viewport"]');
+        const normal = meta.getAttribute('content');
+        const fit = () => {
+          const portrait = matchMedia('(orientation: portrait)').matches;
+          const width = portrait ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+          meta.setAttribute('content', width < SCALE_BELOW ? normal.replace('width=device-width, initial-scale=1', `width=${MIN_WIDTH}, initial-scale=${width / MIN_WIDTH}`) : normal);
+        };
+        fit();
+        addEventListener('orientationchange', fit);
+      })();
+    </script>
+    <link rel="icon" href="./img/red-apple.svg" />
+    <!-- PWA（ブラウザで開いてホーム画面に追加するとき）用 -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#ff7a45" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="しりとり" />
+    <title>しりとり</title>
+    <script type="module" crossorigin src="./assets/index-D9MA8mBK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BL87EbOu.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
